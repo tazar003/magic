@@ -1,5 +1,5 @@
 import { Flex, IconButton, SmartLink, Text } from "@once-ui-system/core";
-import { person, social } from "@/resources";
+import { company } from "@/resources";
 import styles from "./Footer.module.scss";
 
 export const Footer = () => {
@@ -22,33 +22,31 @@ export const Footer = () => {
         horizontal="space-between"
         vertical="center"
       >
-        <Text variant="body-default-s" onBackground="neutral-strong">
-          <Text onBackground="neutral-weak">© {currentYear} /</Text>
-          <Text paddingX="4">{person.name}</Text>
-          <Text onBackground="neutral-weak">
-            {/* Usage of this template requires attribution. Please don't remove the link to Once UI. */}
-            / Build your portfolio with{" "}
-            <SmartLink
-              href="https://once-ui.com/products/magic-portfolio"
-            >
-              Once UI
-            </SmartLink>
+        <Flex direction="column" gap="4">
+          <Text variant="body-default-s" onBackground="neutral-strong">
+            <Text onBackground="neutral-weak">© {currentYear} /</Text>
+            <Text paddingX="4">{company.name}</Text>
+            <Text onBackground="neutral-weak">
+              {/* Usage of this template requires attribution. Please don't remove the link to Once UI. */}
+              / Built with{" "}
+              <SmartLink href="https://once-ui.com/products/magic-portfolio">Once UI</SmartLink>
+            </Text>
           </Text>
-        </Text>
+          <Text variant="body-default-xs" onBackground="neutral-weak">
+            {company.disclaimer}
+          </Text>
+        </Flex>
         <Flex gap="16">
-          {social.map(
-            (item) =>
-              item.link && (
-                <IconButton
-                  key={item.name}
-                  href={item.link}
-                  icon={item.icon}
-                  tooltip={item.name}
-                  size="s"
-                  variant="ghost"
-                />
-              ),
+          {company.linkedin && (
+            <IconButton href={company.linkedin} icon="linkedin" tooltip="LinkedIn" size="s" variant="ghost" />
           )}
+          <IconButton
+            href={company.email ? `mailto:${company.email}` : "/contact"}
+            icon="email"
+            tooltip="Email"
+            size="s"
+            variant="ghost"
+          />
         </Flex>
       </Flex>
       <Flex height="80" show="s"></Flex>
